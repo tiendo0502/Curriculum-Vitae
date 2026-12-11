@@ -60,8 +60,14 @@ npm run export      # = vite build + php artisan cv:export  → dist/
 ```
 
 - `wrangler.jsonc` tells Wrangler to upload `dist/` to the Worker `curriculum-vitae` (must match the name in the dashboard).
-- `.github/workflows/deploy.yml` runs the export and `wrangler deploy` on every push to `master`.
+- `.github/workflows/ci-cd.yml` runs, for every pull request to `master`:
+  1. **lint** — `vendor/bin/pint --test`
+  2. **phpunit** — `php artisan test`
+  3. **compare** — builds `dist/` from `master` and from the PR, then posts the difference (CV text, markup, asset sizes) as a PR comment (`.github/scripts/compare-dist.php`)
+
+  After review, the PR is merged by hand. The resulting push to `master` runs lint → phpunit → **deploy** (`npm run export` + `wrangler deploy`).
   Required repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- `master` is protected by a ruleset: changes only via pull request with 1 approving review, and `lint`, `phpunit`, `compare` must pass.
 - Disconnect the Git build in the Cloudflare dashboard (Worker → Settings → Build), otherwise it runs a second, failing build.
 
 Manual deploy from your machine: `npm run export && npx wrangler deploy`.
