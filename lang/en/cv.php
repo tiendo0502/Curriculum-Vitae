@@ -78,6 +78,6 @@ return [
     'projectOneDesc' => 'A bilingual, responsive personal CV website built with Laravel + React and deployed on Cloudflare Pages with PDF export.',
     'contactTitle' => 'Let\'s connect.',
     'contactDesc' => 'Looking for a software development collaborator? Feel free to reach out.',
-    'footer' => 'Designed & built with attention to detail.',
+    'footer' => 'Designed & built with care and attention to detail.',
     'backTop' => 'BACK TO TOP ↑',
 ];
