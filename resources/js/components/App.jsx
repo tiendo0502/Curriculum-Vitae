@@ -20,8 +20,10 @@ export default function App({ initialLocale, translations }) {
 
     return (
         <>
-            <div className="ambient ambient-one" />
-            <div className="ambient ambient-two" />
+            <div className="ambient-layer" aria-hidden="true">
+                <div className="ambient ambient-one" />
+                <div className="ambient ambient-two" />
+            </div>
             <Header t={t} locale={locale} onToggleLocale={toggleLocale} />
             <main>
                 <Hero t={t} />

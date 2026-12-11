@@ -6,6 +6,7 @@ export default function Hero({ t }) {
     return (
         <section className="hero section-shell" id="home">
             <div className="hero-copy">
+                <img className="print-photo" src={profilePhoto} alt="" aria-hidden="true" />
                 <div className="eyebrow">
                     <span className="status-dot" />
                     <span>{t('available')}</span>
