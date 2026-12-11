@@ -1,7 +1,5 @@
 const LINKS = [
-    { label: 'EMAIL', href: 'mailto:your.email@example.com', text: 'your.email@example.com' },
-    { label: 'GITHUB', href: 'https://github.com/your-username', text: 'github.com/your-username', external: true },
-    { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/your-username/', text: 'linkedin.com/in/your-username', external: true },
+    { label: 'EMAIL', href: 'mailto:tien05022001@gmail.com', text: 'tien05022001@gmail.com' },
 ];
 
 export default function Contact({ t }) {

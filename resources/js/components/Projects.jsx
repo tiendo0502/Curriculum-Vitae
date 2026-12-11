@@ -1,8 +1,9 @@
 import SectionHeading from './SectionHeading';
 
 const PROJECTS = [
-    { symbol: '⌘', title: 'projectOne', desc: 'projectOneDesc', stack: 'Laravel · React', featured: true },
-    { symbol: '◈', title: 'projectTwo', desc: 'projectTwoDesc', stack: 'YOUR PROJECT' },
+    { symbol: '♡', title: 'datingApp', desc: 'datingAppDesc', stack: 'PHP · Laravel · REST API', featured: true },
+    { symbol: '⛨', title: 'securitySystem', desc: 'securitySystemDesc', stack: 'WEB · API' },
+    { symbol: '⌘', title: 'projectOne', desc: 'projectOneDesc', stack: 'Laravel · React' },
 ];
 
 export default function Projects({ t }) {
@@ -23,7 +24,6 @@ export default function Projects({ t }) {
                     </article>
                 ))}
             </div>
-            <p className="edit-note">{t('editProjects')}</p>
         </section>
     );
 }

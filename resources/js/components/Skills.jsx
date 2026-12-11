@@ -1,10 +1,12 @@
 import SectionHeading from './SectionHeading';
 
 const SKILLS = [
-    { icon: '⌘', title: 'backend', desc: 'backendDesc', tags: ['PHP', 'REST API', 'Kotlin'] },
-    { icon: '▤', title: 'database', desc: 'databaseDesc', tags: ['SQL', 'Database'] },
-    { icon: '⌁', title: 'devops', desc: 'devopsDesc', tags: ['Git', 'Docker', 'Code Review'] },
-    { icon: '◎', title: 'quality', desc: 'qualityDesc', tags: ['Test Case', 'QA', 'Retest'] },
+    { icon: '⌘', title: 'backend', desc: 'backendDesc', tags: ['PHP', 'Laravel', 'Core PHP', 'C#', 'ASP.NET Core'] },
+    { icon: '⇄', title: 'api', desc: 'apiDesc', tags: ['RESTful API', 'API Integration', 'API Testing'] },
+    { icon: '◧', title: 'frontend', desc: 'frontendDesc', tags: ['Vue.js', 'ReactJS'] },
+    { icon: '▤', title: 'database', desc: 'databaseDesc', tags: ['SQL', 'Query Optimization'] },
+    { icon: '⌁', title: 'devops', desc: 'devopsDesc', tags: ['Git', 'Docker', 'Docker Compose', 'CodeRabbit'] },
+    { icon: '◎', title: 'quality', desc: 'qualityDesc', tags: ['Test Case', 'Unit Test', 'Retest', 'JMeter'] },
 ];
 
 export default function Skills({ t }) {
@@ -25,7 +27,6 @@ export default function Skills({ t }) {
                     </article>
                 ))}
             </div>
-            <p className="edit-note skills-note">{t('editSkills')}</p>
         </section>
     );
 }

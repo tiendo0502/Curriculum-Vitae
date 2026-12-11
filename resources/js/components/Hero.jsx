@@ -1,3 +1,5 @@
+import profilePhoto from '../../images/profile.jpg';
+
 const PROFILE_STACK = ['PHP', 'SQL', 'API', 'DOCKER'];
 
 export default function Hero({ t }) {
@@ -10,7 +12,7 @@ export default function Hero({ t }) {
                 </div>
                 <p className="hero-kicker">{t('hello')}</p>
                 <h1>
-                    Tiến Đỗ<span className="accent">.</span>
+                    Đỗ Minh Tiến<span className="accent">.</span>
                 </h1>
                 <h2>{t('role')}</h2>
                 <p className="hero-description">{t('intro')}</p>
@@ -44,9 +46,9 @@ export default function Hero({ t }) {
                         <span className="profile-live">● ONLINE</span>
                     </div>
                     <div className="avatar-placeholder">
-                        <span>TD</span>
+                        <img src={profilePhoto} alt="Đỗ Minh Tiến" />
                     </div>
-                    <div className="profile-name">Tiến Đỗ</div>
+                    <div className="profile-name">Đỗ Minh Tiến</div>
                     <div className="profile-role">FULL-STACK DEVELOPER</div>
                     <div className="profile-divider" />
                     <div className="profile-stack">
