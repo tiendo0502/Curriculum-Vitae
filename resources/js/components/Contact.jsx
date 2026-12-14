@@ -7,7 +7,7 @@ export default function Contact({ t }) {
             <p className="contact-desc">{t('contactDesc')}</p>
             <dl className="contact-list">
                 <div>
-                    <dt>Email</dt>
+                    <dt>{t('emailLabel')}</dt>
                     <dd>
                         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                     </dd>

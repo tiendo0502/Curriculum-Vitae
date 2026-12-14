@@ -7,6 +7,7 @@ return [
     'navProjects' => 'Dự án',
     'navContact' => 'Liên hệ',
     'download' => 'Tải CV PDF',
+    'fullName' => 'Đỗ Minh Tiến',
     'role' => 'Full-stack Developer',
     'intro' => 'Tôi xây dựng và cải thiện các sản phẩm phần mềm, tập trung vào backend, API, cơ sở dữ liệu và chất lượng sản phẩm.',
     'contactMe' => 'Liên hệ với tôi',
@@ -70,5 +71,7 @@ return [
     'projectOne' => 'Website CV cá nhân',
     'projectOneDesc' => 'Website CV cá nhân song ngữ, responsive, xây dựng bằng Laravel + React, triển khai trên Cloudflare Pages và hỗ trợ xuất PDF.',
     'contactDesc' => 'Bạn đang tìm kiếm một cộng sự phát triển phần mềm? Hãy liên hệ với tôi.',
+    'emailLabel' => 'Email',
+    'copyright' => '© 2026 Đỗ Minh Tiến',
     'backTop' => 'Lên đầu trang ↑',
 ];

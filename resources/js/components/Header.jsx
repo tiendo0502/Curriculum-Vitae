@@ -14,7 +14,7 @@ export default function Header({ t, locale, onToggleLocale }) {
 
     return (
         <header className="topbar">
-            <Brand aria-label="Go to top" />
+            <Brand t={t} aria-label="Go to top" />
             <nav className={menuOpen ? 'nav open' : 'nav'}>
                 {NAV_ITEMS.map(([href, key]) => (
                     <a key={href} href={href} onClick={() => setMenuOpen(false)}>

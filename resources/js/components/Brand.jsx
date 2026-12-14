@@ -1,7 +1,7 @@
-export default function Brand(props) {
+export default function Brand({ t, ...props }) {
     return (
         <a className="brand" href="#home" {...props}>
-            Đỗ Minh Tiến
+            {t('fullName')}
         </a>
     );
 }

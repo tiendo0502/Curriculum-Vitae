@@ -7,6 +7,7 @@ return [
     'navProjects' => 'Projects',
     'navContact' => 'Contact',
     'download' => 'Download PDF',
+    'fullName' => 'Đỗ Minh Tiến',
     'role' => 'Full-stack Developer',
     'intro' => 'I build and improve software products, with a focus on backend development, APIs, databases and product quality.',
     'contactMe' => 'Get in touch',
@@ -70,5 +71,7 @@ return [
     'projectOne' => 'Personal CV Website',
     'projectOneDesc' => 'A bilingual, responsive personal CV website built with Laravel + React and deployed on Cloudflare Pages with PDF export.',
     'contactDesc' => 'Looking for a software development collaborator? Feel free to reach out.',
+    'emailLabel' => 'Email',
+    'copyright' => '© 2026 Đỗ Minh Tiến',
     'backTop' => 'Back to top ↑',
 ];
