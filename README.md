@@ -13,7 +13,7 @@ A responsive bilingual (Vietnamese / English) CV website with browser-based PDF 
 | `resources/views/app.blade.php` | HTML shell; passes translations to React via `window.__CV__` |
 | `resources/js/app.jsx` | React entry point |
 | `resources/js/components/` | One component per section (Header, Hero, About, Experience, Skills, Projects, Contact, Footer) |
-| `resources/css/app.css` | Styles (including the A4 print stylesheet) |
+| `resources/scss/` | SCSS styles: `app.scss` entry, `abstracts/` (variables, mixins, breakpoints), `base/` (reset, A4 print), `layout/`, `components/`, `sections/` (one partial per section) |
 | `lang/{vi,en}/cv.php` | All translatable CV text |
 
 ## Requirements

@@ -1,0 +1,59 @@
+@use "../abstracts" as *;
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+
+  @include below(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card {
+  position: relative;
+  min-height: 245px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #172541, #111a2d);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+
+  h3 {
+    @include card-title;
+  }
+
+  p {
+    @include muted-copy(12px);
+    max-width: 450px;
+  }
+
+  @include below(sm) {
+    min-height: 225px;
+  }
+}
+
+.project-featured {
+  background: linear-gradient(130deg, #1d3156, #111a2d);
+}
+
+.project-number {
+  @include label(9px, .14em, #8395b8);
+}
+
+.project-symbol {
+  font-size: 30px;
+  color: var(--blue);
+  margin: 25px 0 12px;
+}
+
+.project-bottom {
+  margin-top: auto;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  color: #9fb4e9;
+  @include label(9px, .1em);
+}

@@ -1,0 +1,31 @@
+@use "../abstracts" as *;
+
+.footer {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  gap: 15px;
+
+  > span {
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  @include below(sm) {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    flex-wrap: wrap;
+
+    > span {
+      order: 3;
+      width: 100%;
+    }
+  }
+}
+
+.back-top {
+  color: var(--muted);
+  @include label(9px, .1em);
+}

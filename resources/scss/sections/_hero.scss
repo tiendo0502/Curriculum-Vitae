@@ -1,0 +1,289 @@
+@use "../abstracts" as *;
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 60px;
+  padding-top: 60px;
+  padding-bottom: 90px;
+
+  h1 {
+    font: 800 clamp(40px, 7vw, 82px)/1.05 $font-heading;
+    white-space: nowrap;
+    letter-spacing: -.065em;
+    margin: 4px 0 8px;
+  }
+
+  h2 {
+    font: 600 23px $font-heading;
+    color: var(--blue);
+    margin: 0 0 20px;
+  }
+
+  @include below(md) {
+    gap: 20px;
+  }
+
+  @include below(sm) {
+    grid-template-columns: 1fr;
+    padding-top: 65px;
+    padding-bottom: 55px;
+    gap: 5px;
+
+    h1 {
+      font-size: min(61px, 14vw);
+    }
+  }
+}
+
+.eyebrow {
+  @include label(10px, .16em, var(--blue));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.hero-kicker {
+  margin: 42px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+
+  @include below(sm) {
+    margin-top: 32px;
+  }
+}
+
+.accent {
+  color: var(--blue);
+}
+
+.hero-description {
+  max-width: 490px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.print-photo {
+  display: none;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 54px;
+  margin-top: 62px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+
+  div {
+    display: grid;
+    gap: 5px;
+  }
+
+  strong {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  @include below(sm) {
+    margin-top: 42px;
+    gap: 30px;
+  }
+}
+
+.meta-label {
+  @include label(9px, .14em, #74839f);
+}
+
+// ---- Visual: orbit + profile card + floating chips ----
+
+.hero-visual {
+  height: 430px;
+  display: grid;
+  place-items: center;
+  position: relative;
+
+  @include below(sm) {
+    height: 390px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(139, 169, 255, .15);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+
+  &-a {
+    width: 440px;
+    height: 280px;
+
+    @include below(sm) {
+      width: 330px;
+      height: 240px;
+    }
+  }
+
+  &-b {
+    width: 360px;
+    height: 430px;
+    transform: rotate(42deg);
+    border-color: rgba(124, 227, 220, .12);
+
+    @include below(sm) {
+      width: 280px;
+      height: 370px;
+    }
+  }
+}
+
+.profile-card {
+  width: 290px;
+  min-height: 340px;
+  padding: 22px;
+  background: linear-gradient(145deg, #1a2742, #10182a);
+  border: 1px solid rgba(174, 195, 238, .22);
+  border-radius: 18px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .35);
+  position: relative;
+  z-index: 1;
+  transform: rotate(-4deg);
+
+  @include below(sm) {
+    width: 260px;
+    min-height: 320px;
+  }
+}
+
+.profile-card-top,
+.profile-footer {
+  display: flex;
+  justify-content: space-between;
+  @include label(9px, .12em, #8494b2);
+}
+
+.profile-footer {
+  margin-top: 32px;
+}
+
+.profile-live {
+  color: var(--cyan);
+}
+
+.avatar-placeholder {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  margin: 30px auto 15px;
+  background: linear-gradient(135deg, #344b79, #17243c);
+  border: 1px solid rgba(139, 169, 255, .45);
+  display: grid;
+  place-items: center;
+  color: #c8d6ff;
+  font: 700 30px $font-heading;
+  box-shadow: 0 0 50px rgba(111, 143, 255, .15);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    display: block;
+  }
+}
+
+.profile-name {
+  text-align: center;
+  font: 700 20px $font-heading;
+}
+
+.profile-role {
+  text-align: center;
+  @include label(9px, .15em, var(--blue));
+  margin-top: 5px;
+}
+
+.profile-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 22px 0;
+}
+
+.profile-stack {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  span {
+    @include chip;
+  }
+}
+
+.floating-chip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: rgba(19, 29, 49, .92);
+  border-radius: 9px;
+  box-shadow: 0 12px 35px #05091480;
+  font-size: 10px;
+  color: #c6d1e8;
+}
+
+.chip-code {
+  top: 68px;
+  right: 0;
+
+  @include below(md) {
+    right: -5px;
+  }
+
+  @include below(sm) {
+    right: 0;
+    top: 48px;
+  }
+}
+
+.chip-db {
+  bottom: 55px;
+  left: -10px;
+
+  @include below(md) {
+    left: -5px;
+  }
+
+  @include below(sm) {
+    left: 0;
+    bottom: 35px;
+  }
+}
+
+.chip-icon {
+  color: var(--cyan);
+  font: 700 15px $font-heading;
+}
