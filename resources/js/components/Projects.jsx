@@ -11,9 +11,9 @@ export default function Projects({ t }) {
         <section className="section-shell section-block" id="projects">
             <SectionHeading index="04 / PROJECTS" title={t('projectsTitle')} />
             <div className="project-grid">
-                {PROJECTS.map((project, i) => (
+                {PROJECTS.map((project) => (
                     <article className={project.featured ? 'project-card project-featured' : 'project-card'} key={project.title}>
-                        <div className="project-number">PROJECT / {String(i + 1).padStart(2, '0')}</div>
+                        <div className="project-number">{t(project.title)}</div>
                         <div className="project-symbol">{project.symbol}</div>
                         <h3>{t(project.title)}</h3>
                         <p>{t(project.desc)}</p>
