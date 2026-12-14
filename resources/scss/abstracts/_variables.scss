@@ -1,19 +1,19 @@
 // Design tokens shared by every partial.
 
-// Runtime colour tokens (exposed as CSS custom properties in base/_root.scss)
-$bg: #0b1020;
-$panel: #111a2d;
-$panel-2: #151f34;
-$text: #edf2ff;
-$muted: #9aa8c2;
-$line: rgba(180, 198, 230, .14);
-$blue: #8ba9ff;
-$cyan: #7ce3dc;
-$max-width: 1120px;
+// Colours (exposed as CSS custom properties in base/_root.scss)
+$bg: #ffffff;
+$surface: #f6f7f9;
+$text: #16181d;
+$muted: #5a616e;
+$subtle: #8a909b;
+$line: #e5e7eb;
+$accent: #1d4ed8;
+$accent-hover: #1e40af;
+$on-accent: #fff; // text on accent backgrounds
+$max-width: 960px;
 
 // Fonts
 $font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-$font-heading: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
 
 // Breakpoints (max-width, desktop first)
 $breakpoints: (
@@ -21,9 +21,3 @@ $breakpoints: (
   sm: 650px,
   xs: 380px,
 );
-
-// Print palette
-$print-ink: #17233a;
-$print-text: #46536a;
-$print-border: #dce2ec;
-$print-surface: #f4f6fa;

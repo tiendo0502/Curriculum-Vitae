@@ -4,21 +4,12 @@
 @media print {
   @page {
     size: A4;
-    margin: 0;
-  }
-
-  html,
-  body {
-    margin: 0;
+    margin: 12mm 13mm;
   }
 
   body {
-    padding: 13mm;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-    background: #fff;
-    color: #182238;
-    font-size: 10px;
+    font-size: 10.5px;
+    line-height: 1.5;
   }
 
   * {
@@ -26,34 +17,11 @@
     print-color-adjust: exact !important;
   }
 
-  .print-photo {
-    display: block;
-    float: right;
-    width: 92px;
-    height: 118px;
-    object-fit: cover;
-    object-position: 50% 20%;
-    border-radius: 8px;
-    border: 1px solid $print-border;
-    margin: 0 0 10px 20px;
-  }
-
-  .ambient,
-  .topbar .nav,
-  .topbar .actions,
-  .hero-visual,
+  .topbar,
+  .hero-photo,
   .hero-ctas,
-  .edit-note,
-  .back-top {
+  .footer {
     display: none !important;
-  }
-
-  .topbar {
-    position: static;
-    height: auto;
-    padding: 0 0 12px;
-    background: #fff;
-    border-bottom: 1px solid #ccd3df;
   }
 
   .section-shell {
@@ -62,128 +30,100 @@
     padding-right: 0;
   }
 
-  .hero {
-    min-height: 0;
+  .print-photo {
     display: block;
-    padding: 25px 0 30px;
+    float: right;
+    width: 84px;
+    height: 104px;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    margin: 0 0 8px 20px;
+  }
+
+  .hero {
+    display: block;
+    padding: 0 0 16px;
 
     h1 {
-      font-size: 42px;
-      color: $print-ink;
-    }
-
-    h2 {
-      font-size: 17px;
+      font-size: 26px;
     }
   }
 
-  .hero-kicker {
-    margin-top: 0;
-    color: #526078;
+  .hero-role {
+    font-size: 13px;
   }
 
   .hero-description,
-  .about-detail p,
-  .timeline-content > p,
-  .timeline-content ul,
-  .skill-card p,
-  .project-card p {
-    color: $print-text;
-  }
-
-  .hero-meta {
-    margin-top: 20px;
+  .hero-contact {
+    font-size: 10.5px;
+    margin-top: 10px;
   }
 
   .section-block {
-    padding-top: 24px;
-    padding-bottom: 24px;
-    border-color: #d9dfeb;
+    grid-template-columns: 110px 1fr;
+    gap: 20px;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 
-  .section-heading {
-    margin-bottom: 18px;
-
-    h2 {
-      font-size: 22px;
-      color: $print-ink;
-    }
-  }
-
-  .about-grid {
-    gap: 30px;
-  }
-
-  .about-lead {
-    font-size: 17px;
+  .section-title {
+    font-size: 12px;
   }
 
   .timeline {
-    gap: 15px;
+    gap: 14px;
   }
 
-  .timeline-item {
-    grid-template-columns: 100px 1fr;
-    gap: 15px;
-  }
-
-  .timeline-content {
-    padding-bottom: 12px;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .skill-card,
-  .project-card {
-    background: $print-surface;
-    border: 1px solid $print-border;
+  .timeline-item,
+  .skill-row,
+  .project-item {
     break-inside: avoid;
   }
 
-  .skill-card h3,
-  .project-card h3,
-  .timeline-content h3 {
-    color: $print-ink;
+  .timeline-top h3,
+  .project-top h3 {
+    font-size: 11.5px;
   }
 
-  .skill-card p {
-    min-height: 0;
+  .timeline-date,
+  .project-stack,
+  .company,
+  .timeline-item ul,
+  .skill-row p,
+  .project-item p {
+    font-size: 10.5px;
   }
 
-  .project-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  .timeline-item ul {
+    margin-top: 6px;
 
-  .project-card {
-    min-height: 180px;
-  }
-
-  .contact-panel {
-    background: #eef2fa;
-    border: 1px solid $print-border;
-    padding: 25px;
-
-    h2 {
-      font-size: 30px;
-      color: $print-ink;
+    li + li {
+      margin-top: 1px;
     }
   }
 
-  .contact-links {
-    grid-template-columns: 1fr;
+  .skill-row {
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    padding: 8px 0;
 
-    strong {
-      color: $print-ink;
+    dt {
+      font-size: 11px;
     }
   }
 
-  .footer {
-    min-height: 45px;
+  .tag-list {
+    margin-top: 5px;
 
-    > span {
-      color: #647087;
+    li {
+      font-size: 9.5px;
+      padding: 1px 6px;
     }
+  }
+
+  .project-list {
+    gap: 10px;
   }
 }

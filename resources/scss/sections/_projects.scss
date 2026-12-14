@@ -1,59 +1,35 @@
 @use "../abstracts" as *;
 
-.project-grid {
+.project-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-
-  @include below(md) {
-    grid-template-columns: 1fr;
-  }
+  gap: 24px;
 }
 
-.project-card {
-  position: relative;
-  min-height: 245px;
-  padding: 25px;
+.project-top {
   display: flex;
-  flex-direction: column;
-  background: linear-gradient(145deg, #172541, #111a2d);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
 
   h3 {
-    @include card-title;
-  }
-
-  p {
-    @include muted-copy(12px);
-    max-width: 450px;
+    font-size: 16px;
+    margin: 0;
   }
 
   @include below(sm) {
-    min-height: 225px;
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
-.project-featured {
-  background: linear-gradient(130deg, #1d3156, #111a2d);
+.project-stack {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--subtle);
 }
 
-.project-number {
-  @include label(9px, .14em, #8395b8);
-}
-
-.project-symbol {
-  font-size: 30px;
-  color: var(--blue);
-  margin: 25px 0 12px;
-}
-
-.project-bottom {
-  margin-top: auto;
-  padding-top: 18px;
-  display: flex;
-  justify-content: space-between;
-  color: #9fb4e9;
-  @include label(9px, .1em);
+.project-item p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
 }
