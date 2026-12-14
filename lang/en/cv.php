@@ -73,6 +73,7 @@ return [
     'projectOne' => 'Personal CV Website',
     'projectOneDesc' => 'A bilingual, responsive personal CV website built with Laravel + React and deployed on Cloudflare Pages with PDF export.',
     'contactDesc' => 'Looking for a software development collaborator? Feel free to reach out.',
+    'phone' => '0779 121 123',
     'phoneLabel' => 'Phone',
     'emailLabel' => 'Email',
     'copyright' => '© 2026 Đỗ Minh Tiến',

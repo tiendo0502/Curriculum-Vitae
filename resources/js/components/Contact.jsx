@@ -1,5 +1,5 @@
 import Section from './Section';
-import { EMAIL, PHONE, PHONE_HREF } from './Hero';
+import { EMAIL, PHONE_HREF } from './Hero';
 
 export default function Contact({ t }) {
     return (
@@ -9,7 +9,7 @@ export default function Contact({ t }) {
                 <div>
                     <dt>{t('phoneLabel')}</dt>
                     <dd>
-                        <a href={PHONE_HREF}>{PHONE}</a>
+                        <a href={PHONE_HREF}>{t('phone')}</a>
                     </dd>
                 </div>
                 <div>

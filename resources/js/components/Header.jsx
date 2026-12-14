@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 import Brand from './Brand';
 
 const NAV_ITEMS = [
@@ -26,7 +28,7 @@ export default function Header({ t, locale, onToggleLocale, theme, onToggleTheme
             </nav>
             <div className="actions">
                 <button className="theme-toggle" type="button" aria-label={themeLabel} title={themeLabel} onClick={onToggleTheme}>
-                    <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+                    <FontAwesomeIcon icon={theme === 'dark' ? faSun : faMoon} />
                 </button>
                 <button className="language-toggle" type="button" aria-label="Switch language" onClick={onToggleLocale}>
                     {locale === 'vi' ? 'EN' : 'VI'}

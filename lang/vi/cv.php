@@ -73,6 +73,7 @@ return [
     'projectOne' => 'Website CV cá nhân',
     'projectOneDesc' => 'Website CV cá nhân song ngữ, responsive, xây dựng bằng Laravel + React, triển khai trên Cloudflare Pages và hỗ trợ xuất PDF.',
     'contactDesc' => 'Bạn đang tìm kiếm một cộng sự phát triển phần mềm? Hãy liên hệ với tôi.',
+    'phone' => '0779 121 123',
     'phoneLabel' => 'Điện thoại',
     'emailLabel' => 'Email',
     'copyright' => '© 2026 Đỗ Minh Tiến',
