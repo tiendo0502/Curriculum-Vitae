@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit config — https://docs.coderabbit.ai/reference/configuration
+#
+# Auto review is OFF. Comment on a PR to trigger a review manually:
+#   @coderabbitai full review   -> review every file of the PR from scratch
+#   @coderabbitai review        -> review only the changes since the last review
+#   @coderabbitai summary       -> regenerate the PR summary
+
+language: vi-VN
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  poem: false
+  auto_review:
+    enabled: false
+    auto_incremental_review: false
+    drafts: false
+  path_filters:
+    - "!vendor/**"
+    - "!node_modules/**"
+    - "!public/build/**"
+    - "!dist/**"
+    - "!bootstrap/cache/**"
+    - "!storage/**"
+    - "!package-lock.json"
+    - "!composer.lock"
+  path_instructions:
+    - path: "resources/scss/**/*.scss"
+      instructions: >-
+        Use the variables and mixins from abstracts/ (colors, fonts, below() breakpoints)
+        instead of hard-coded values or raw @media queries. Keep partial order in app.scss
+        in mind: base/_print.scss must stay last.
+    - path: "resources/js/**/*.jsx"
+      instructions: >-
+        React 19 function components. All user-facing text must come from the translations
+        (lang/vi/cv.php, lang/en/cv.php), never hard-coded.
+    - path: "lang/**/*.php"
+      instructions: >-
+        vi and en files must have the same keys.
+
+chat:
+  auto_reply: true
