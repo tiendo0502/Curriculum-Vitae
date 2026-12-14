@@ -54,7 +54,7 @@
 
 .company {
   font-size: 11px !important;
-  color: #8b9ab6 !important;
+  color: var(--subtle) !important;
   margin: 0 0 18px !important;
 }
 
@@ -63,7 +63,7 @@
   white-space: nowrap;
   font-size: 9px;
   color: var(--cyan);
-  border: 1px solid rgba(124, 227, 220, .25);
+  border: 1px solid var(--cyan-line);
   border-radius: 30px;
   padding: 5px 10px;
 }

@@ -12,7 +12,7 @@ const SKILLS = [
 export default function Skills({ t }) {
     return (
         <section className="section-shell section-block" id="skills">
-            <SectionHeading index="03 / SKILLS" title={t('skillsTitle')} />
+            <SectionHeading index="04 / SKILLS" title={t('skillsTitle')} />
             <div className="skills-grid">
                 {SKILLS.map((skill) => (
                     <article className="skill-card" key={skill.title}>

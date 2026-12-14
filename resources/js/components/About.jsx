@@ -5,7 +5,7 @@ const FACTS = ['factOne', 'factTwo', 'factThree'];
 export default function About({ t }) {
     return (
         <section className="section-shell section-block" id="about">
-            <SectionHeading index="01 / ABOUT" title={t('aboutTitle')} />
+            <SectionHeading index="02 / ABOUT" title={t('aboutTitle')} />
             <div className="about-grid">
                 <p className="about-lead">{t('aboutLead')}</p>
                 <div className="about-detail">

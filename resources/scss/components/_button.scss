@@ -21,10 +21,10 @@
 
   &-primary {
     background: var(--blue);
-    color: #0b1020;
+    color: var(--on-blue);
 
     &:hover {
-      background: #b4c5ff;
+      background: var(--blue-hover);
       transform: translateY(-2px);
     }
   }

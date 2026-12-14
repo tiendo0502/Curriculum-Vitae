@@ -16,7 +16,7 @@
   padding: 25px;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(145deg, #172541, #111a2d);
+  background: linear-gradient(145deg, var(--card-from), var(--card-to));
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
@@ -36,11 +36,11 @@
 }
 
 .project-featured {
-  background: linear-gradient(130deg, #1d3156, #111a2d);
+  background: linear-gradient(130deg, var(--card-featured-from), var(--card-to));
 }
 
 .project-number {
-  @include label(9px, .14em, #8395b8);
+  @include label(9px, .14em, var(--subtle));
 }
 
 .project-symbol {
@@ -54,6 +54,6 @@
   padding-top: 18px;
   display: flex;
   justify-content: space-between;
-  color: #9fb4e9;
+  color: var(--link-accent);
   @include label(9px, .1em);
 }

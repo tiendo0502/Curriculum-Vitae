@@ -34,8 +34,8 @@
   letter-spacing: .05em;
   padding: 6px 9px;
   border-radius: 5px;
-  background: rgba(139, 169, 255, .1);
-  color: #b9caff;
+  background: var(--accent-soft);
+  color: var(--chip-text);
 }
 
 // Body copy inside cards / sections

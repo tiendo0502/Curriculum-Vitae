@@ -37,7 +37,7 @@ const jobs = [
 export default function Experience({ t }) {
     return (
         <section className="section-shell section-block" id="experience">
-            <SectionHeading index="02 / EXPERIENCE" title={t('experienceTitle')} />
+            <SectionHeading index="03 / EXPERIENCE" title={t('experienceTitle')} />
             <div className="timeline">
                 {jobs.map((job) => (
                     <article className="timeline-item" key={job.id}>

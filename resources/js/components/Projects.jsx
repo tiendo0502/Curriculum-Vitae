@@ -9,7 +9,7 @@ const PROJECTS = [
 export default function Projects({ t }) {
     return (
         <section className="section-shell section-block" id="projects">
-            <SectionHeading index="04 / PROJECTS" title={t('projectsTitle')} />
+            <SectionHeading index="05 / PROJECTS" title={t('projectsTitle')} />
             <div className="project-grid">
                 {PROJECTS.map((project) => (
                     <article className={project.featured ? 'project-card project-featured' : 'project-card'} key={project.title}>

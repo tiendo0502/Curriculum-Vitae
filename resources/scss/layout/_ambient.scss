@@ -11,7 +11,7 @@
   height: 420px;
   border-radius: 50%;
   filter: blur(110px);
-  opacity: .12;
+  opacity: var(--ambient-opacity);
   pointer-events: none;
 
   &-one {

@@ -4,6 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('cv-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f5f7fc' : '#0b1020';
+    })();
+  </script>
   <meta name="description" content="Personal CV and portfolio of Đỗ Minh Tiến — Full-stack Developer.">
   <title>Đỗ Minh Tiến — Full-stack Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">

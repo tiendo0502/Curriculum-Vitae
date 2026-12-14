@@ -1,14 +1,91 @@
 // Design tokens shared by every partial.
 
-// Runtime colour tokens (exposed as CSS custom properties in base/_root.scss)
-$bg: #0b1020;
-$panel: #111a2d;
-$panel-2: #151f34;
-$text: #edf2ff;
-$muted: #9aa8c2;
-$line: rgba(180, 198, 230, .14);
-$blue: #8ba9ff;
-$cyan: #7ce3dc;
+// Runtime colour tokens, one map per theme. base/_root.scss turns every key
+// into a CSS custom property (--<key>), so components only ever use var(--key).
+$theme-dark: (
+  "bg": #0b1020,
+  "panel": #111a2d,
+  "panel2": #151f34,
+  "text": #edf2ff,
+  "muted": #9aa8c2,
+  "subtle": #8496b8,
+  "line": rgba(180, 198, 230, .14),
+  "blue": #8ba9ff,
+  "blue-hover": #b4c5ff,
+  "on-blue": #0b1020,
+  "cyan": #7ce3dc,
+  "cyan-line": rgba(124, 227, 220, .25),
+  "accent-soft": rgba(139, 169, 255, .1),
+  "accent-line": rgba(139, 169, 255, .2),
+  "accent-strong-line": rgba(139, 169, 255, .5),
+  "chip-text": #b9caff,
+  "link-accent": #9fb4e9,
+  "topbar-bg": rgba(11, 16, 32, .82),
+  "nav-bg": #10182a,
+  "card-from": #172541,
+  "card-to": #111a2d,
+  "card-featured-from": #1d3156,
+  "skill-from": rgba(25, 37, 62, .8),
+  "skill-to": rgba(15, 23, 40, .8),
+  "contact-from": #1c2d50,
+  "contact-to": #121d32,
+  "profile-from": #1a2742,
+  "profile-to": #10182a,
+  "profile-line": rgba(174, 195, 238, .22),
+  "avatar-from": #344b79,
+  "avatar-to": #17243c,
+  "avatar-text": #c8d6ff,
+  "orbit-a": rgba(139, 169, 255, .15),
+  "orbit-b": rgba(124, 227, 220, .12),
+  "chip-bg": rgba(19, 29, 49, .92),
+  "chip-fg": #c6d1e8,
+  "shadow": rgba(0, 0, 0, .35),
+  "shadow-soft": #05091480,
+  "ambient-opacity": .12,
+);
+
+$theme-light: (
+  "bg": #f5f7fc,
+  "panel": #ffffff,
+  "panel2": #eef2fa,
+  "text": #131b2e,
+  "muted": #4f5c74,
+  "subtle": #66748f,
+  "line": rgba(23, 35, 58, .12),
+  "blue": #3653d6,
+  "blue-hover": #2a43b8,
+  "on-blue": #ffffff,
+  "cyan": #0e8f87,
+  "cyan-line": rgba(14, 143, 135, .35),
+  "accent-soft": rgba(54, 83, 214, .08),
+  "accent-line": rgba(54, 83, 214, .18),
+  "accent-strong-line": rgba(54, 83, 214, .45),
+  "chip-text": #2f48b8,
+  "link-accent": #3653d6,
+  "topbar-bg": rgba(245, 247, 252, .85),
+  "nav-bg": #ffffff,
+  "card-from": #ffffff,
+  "card-to": #f1f4fb,
+  "card-featured-from": #e6ecfc,
+  "skill-from": #ffffff,
+  "skill-to": #f3f6fc,
+  "contact-from": #e7edfd,
+  "contact-to": #f6f8fd,
+  "profile-from": #ffffff,
+  "profile-to": #eef2fa,
+  "profile-line": rgba(23, 35, 58, .12),
+  "avatar-from": #dbe3fb,
+  "avatar-to": #eef2fa,
+  "avatar-text": #3653d6,
+  "orbit-a": rgba(54, 83, 214, .18),
+  "orbit-b": rgba(14, 143, 135, .18),
+  "chip-bg": rgba(255, 255, 255, .95),
+  "chip-fg": #2b3650,
+  "shadow": rgba(23, 35, 58, .14),
+  "shadow-soft": rgba(23, 35, 58, .12),
+  "ambient-opacity": .18,
+);
+
 $max-width: 1120px;
 
 // Fonts
@@ -17,9 +94,9 @@ $font-heading: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
 
 // Breakpoints (max-width, desktop first)
 $breakpoints: (
-  md: 850px,
-  sm: 650px,
-  xs: 380px,
+  "md": 850px,
+  "sm": 650px,
+  "xs": 380px,
 );
 
 // Print palette
