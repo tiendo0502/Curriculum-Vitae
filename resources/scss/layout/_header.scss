@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: rgba($bg, .92);
+  background: var(--topbar-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 
@@ -66,6 +66,7 @@
 }
 
 .language-toggle,
+.theme-toggle,
 .menu-toggle {
   background: none;
   border: 0;
@@ -77,6 +78,13 @@
   &:hover {
     color: var(--text);
   }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1;
 }
 
 .menu-toggle {
