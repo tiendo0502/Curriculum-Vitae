@@ -17,10 +17,10 @@
 
   &-primary {
     background: var(--accent);
-    color: $on-accent;
+    color: var(--on-accent);
 
     &:hover {
-      background: $accent-hover;
+      background: var(--accent-hover);
     }
   }
 

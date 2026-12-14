@@ -2,14 +2,16 @@ import { useState } from 'react';
 import Brand from './Brand';
 
 const NAV_ITEMS = [
+    ['#contact', 'navContact'],
     ['#about', 'navAbout'],
     ['#experience', 'navExperience'],
     ['#skills', 'navSkills'],
     ['#projects', 'navProjects'],
-    ['#contact', 'navContact'],
 ];
 
-export default function Header({ t, locale, onToggleLocale }) {
+export default function Header({ t, locale, onToggleLocale, theme, onToggleTheme }) {
+    const themeLabel = t(theme === 'dark' ? 'themeToLight' : 'themeToDark');
+
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
@@ -23,6 +25,9 @@ export default function Header({ t, locale, onToggleLocale }) {
                 ))}
             </nav>
             <div className="actions">
+                <button className="theme-toggle" type="button" aria-label={themeLabel} title={themeLabel} onClick={onToggleTheme}>
+                    <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+                </button>
                 <button className="language-toggle" type="button" aria-label="Switch language" onClick={onToggleLocale}>
                     {locale === 'vi' ? 'EN' : 'VI'}
                 </button>

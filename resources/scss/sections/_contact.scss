@@ -14,7 +14,8 @@
   }
 
   dt {
-    width: 60px;
+    width: 80px;
+    flex-shrink: 0;
     color: var(--muted);
     font-size: 14px;
   }

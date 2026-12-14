@@ -4,15 +4,31 @@
   box-sizing: border-box;
 }
 
+@mixin theme-tokens($theme) {
+  @each $name, $value in $theme {
+    --#{$name}: #{$value};
+  }
+}
+
+// Light is the default; html[data-theme="dark"] (set by the theme toggle, or by
+// the inline script in app.blade.php from prefers-color-scheme) switches to dark.
 :root {
-  --bg: #{$bg};
-  --surface: #{$surface};
-  --text: #{$text};
-  --muted: #{$muted};
-  --subtle: #{$subtle};
-  --line: #{$line};
-  --accent: #{$accent};
+  @include theme-tokens($theme-light);
   --max: #{$max-width};
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  @include theme-tokens($theme-dark);
+  color-scheme: dark;
+}
+
+// The PDF is always printed with the light palette.
+@media print {
+  :root[data-theme="dark"] {
+    @include theme-tokens($theme-light);
+    color-scheme: light;
+  }
 }
 
 html {
@@ -27,6 +43,7 @@ body {
   color: var(--text);
   font: 400 15px/1.65 $font-body;
   -webkit-font-smoothing: antialiased;
+  transition: background-color .2s, color .2s;
 }
 
 a {
