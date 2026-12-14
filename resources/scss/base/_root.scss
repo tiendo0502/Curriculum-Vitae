@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #{$bg};
+  --panel: #{$panel};
+  --panel2: #{$panel-2};
+  --text: #{$text};
+  --muted: #{$muted};
+  --line: #{$line};
+  --blue: #{$blue};
+  --cyan: #{$cyan};
+  --max: #{$max-width};
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+body {
+  position: relative;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: $font-body;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

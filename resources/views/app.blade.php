@@ -8,10 +8,10 @@
   <title>Đỗ Minh Tiến — Full-stack Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>window.__CV__ = @json(['locale' => $locale, 'translations' => $translations]);</script>
   @viteReactRefresh
-  @vite(['resources/css/app.css', 'resources/js/app.jsx'])
+  @vite(['resources/scss/app.scss', 'resources/js/app.jsx'])
 </head>
 <body>
   <div id="app"></div>

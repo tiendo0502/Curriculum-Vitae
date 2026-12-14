@@ -1,0 +1,55 @@
+@use "../abstracts" as *;
+
+.section-shell {
+  max-width: var(--max);
+  padding-left: 24px;
+  padding-right: 24px;
+  margin: 0 auto;
+}
+
+.section-block {
+  padding-top: 75px;
+  padding-bottom: 75px;
+  border-top: 1px solid var(--line);
+
+  @include below(sm) {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 25px;
+  margin-bottom: 42px;
+
+  h2 {
+    font: 700 29px $font-heading;
+    letter-spacing: -.04em;
+    margin: 0;
+  }
+
+  @include below(sm) {
+    display: block;
+    margin-bottom: 30px;
+
+    h2 {
+      margin-top: 8px;
+      font-size: 26px;
+    }
+  }
+}
+
+.section-index {
+  @include label(9px, .16em, var(--blue));
+}
+
+.edit-note {
+  font-size: 10px !important;
+  color: #d7b978 !important;
+  background: rgba(215, 185, 120, .07);
+  border-left: 2px solid #b99b5e;
+  padding: 9px 12px;
+  margin-top: 18px;
+}
