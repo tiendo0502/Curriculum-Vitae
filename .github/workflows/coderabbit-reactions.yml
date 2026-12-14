@@ -1,0 +1,72 @@
+# Thả reaction để biết trạng thái review của CodeRabbit:
+#   👀 eyes   -> CodeRabbit bắt đầu review (commit status "CodeRabbit" = pending)
+#   🚀 rocket -> CodeRabbit review xong     (commit status "CodeRabbit" = success)
+#   😕 confused -> review lỗi               (commit status "CodeRabbit" = failure / error)
+#
+# Reaction được thả lên comment gọi review gần nhất (@coderabbitai review / full review);
+# nếu không có comment đó thì thả lên chính PR.
+#
+# Lưu ý: event `status` chỉ chạy workflow nằm trên default branch (master),
+# nên workflow này chỉ có hiệu lực sau khi được merge vào master.
+name: CodeRabbit review reactions
+
+on:
+  status:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  react:
+    if: startsWith(github.event.context, 'CodeRabbit')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { sha, state } = context.payload;
+
+            const emoji = { pending: 'eyes', success: 'rocket', failure: 'confused', error: 'confused' }[state];
+            if (!emoji) return core.info(`Bỏ qua state: ${state}`);
+
+            // Tìm PR chứa commit này (fallback sang search cho PR từ fork).
+            let prs = (await github.rest.repos.listPullRequestsAssociatedWithCommit({ owner, repo, commit_sha: sha })).data
+              .filter((pr) => pr.state === 'open')
+              .map((pr) => pr.number);
+            if (prs.length === 0) {
+              const res = await github.rest.search.issuesAndPullRequests({ q: `repo:${owner}/${repo} is:pr is:open ${sha}` });
+              prs = res.data.items.map((i) => i.number);
+            }
+            if (prs.length === 0) return core.info(`Không tìm thấy PR cho ${sha}`);
+
+            const isBot = (u) => u?.type === 'Bot' || u?.login?.endsWith('[bot]');
+            const trigger = /@coderabbitai\s+(full\s+)?review\b/i;
+
+            for (const issue_number of prs) {
+              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+              const cmd = comments.filter((c) => !isBot(c.user) && trigger.test(c.body || '')).pop();
+
+              const target = cmd
+                ? {
+                    list: () => github.paginate(github.rest.reactions.listForIssueComment, { owner, repo, comment_id: cmd.id, per_page: 100 }),
+                    add: (content) => github.rest.reactions.createForIssueComment({ owner, repo, comment_id: cmd.id, content }),
+                    del: (reaction_id) => github.rest.reactions.deleteForIssueComment({ owner, repo, comment_id: cmd.id, reaction_id }),
+                  }
+                : {
+                    list: () => github.paginate(github.rest.reactions.listForIssue, { owner, repo, issue_number, per_page: 100 }),
+                    add: (content) => github.rest.reactions.createForIssue({ owner, repo, issue_number, content }),
+                    del: (reaction_id) => github.rest.reactions.deleteForIssue({ owner, repo, issue_number, reaction_id }),
+                  };
+
+              // Gỡ các reaction trạng thái cũ của workflow này rồi thả reaction mới.
+              const mine = (await target.list()).filter(
+                (r) => r.user?.login === 'github-actions[bot]' && ['eyes', 'rocket', 'confused'].includes(r.content) && r.content !== emoji,
+              );
+              for (const r of mine) await target.del(r.id);
+              await target.add(emoji);
+
+              core.info(`PR #${issue_number}: ${emoji} -> ${cmd ? 'comment ' + cmd.id : 'PR'}`);
+            }
