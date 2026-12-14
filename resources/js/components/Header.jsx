@@ -27,8 +27,7 @@ export default function Header({ t, locale, onToggleLocale }) {
                     {locale === 'vi' ? 'EN' : 'VI'}
                 </button>
                 <button className="button button-small button-outline" type="button" onClick={() => window.print()}>
-                    <span>{t('download')}</span>
-                    <span aria-hidden="true">↗</span>
+                    {t('download')}
                 </button>
                 <button className="menu-toggle" type="button" aria-label="Open menu" onClick={() => setMenuOpen((open) => !open)}>
                     ☰

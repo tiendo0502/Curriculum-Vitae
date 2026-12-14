@@ -2,68 +2,46 @@
 
 .timeline {
   display: grid;
-  gap: 35px;
-}
-
-.timeline-item {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: 35px;
-
-  @include below(sm) {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-
-.timeline-date {
-  @include label(9px, .12em, var(--blue));
-  padding-top: 7px;
-}
-
-.timeline-content {
-  padding-bottom: 30px;
-  border-bottom: 1px solid var(--line);
-
-  > p {
-    @include muted-copy;
-  }
-
-  h3 {
-    @include card-title;
-  }
-
-  ul {
-    padding-left: 18px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 2;
-  }
+  gap: 32px;
 }
 
 .timeline-top {
   display: flex;
   justify-content: space-between;
-  align-items: start;
+  align-items: baseline;
   gap: 16px;
 
+  h3 {
+    font-size: 16px;
+    margin: 0;
+  }
+
   @include below(sm) {
-    gap: 10px;
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
-.company {
-  font-size: 11px !important;
-  color: #8b9ab6 !important;
-  margin: 0 0 18px !important;
+.timeline-date {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
 }
 
-.tag {
-  flex-shrink: 0;
-  white-space: nowrap;
-  font-size: 9px;
-  color: var(--cyan);
-  border: 1px solid rgba(124, 227, 220, .25);
-  border-radius: 30px;
-  padding: 5px 10px;
+.company {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.timeline-item ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+
+  li + li {
+    margin-top: 4px;
+  }
 }

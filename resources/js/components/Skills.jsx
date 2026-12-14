@@ -1,32 +1,32 @@
-import SectionHeading from './SectionHeading';
+import Section from './Section';
 
 const SKILLS = [
-    { icon: '⌘', title: 'backend', desc: 'backendDesc', tags: ['PHP', 'Laravel', 'Core PHP', 'C#', 'ASP.NET Core'] },
-    { icon: '⇄', title: 'api', desc: 'apiDesc', tags: ['RESTful API', 'API Integration', 'API Testing'] },
-    { icon: '◧', title: 'frontend', desc: 'frontendDesc', tags: ['Vue.js', 'ReactJS'] },
-    { icon: '▤', title: 'database', desc: 'databaseDesc', tags: ['SQL', 'Query Optimization'] },
-    { icon: '⌁', title: 'devops', desc: 'devopsDesc', tags: ['Git', 'Docker', 'Docker Compose', 'CodeRabbit'] },
-    { icon: '◎', title: 'quality', desc: 'qualityDesc', tags: ['Test Case', 'Unit Test', 'Retest', 'JMeter'] },
+    { title: 'backend', desc: 'backendDesc', tags: ['PHP', 'Laravel', 'Core PHP', 'C#', 'ASP.NET Core', 'RESTful API'] },
+    { title: 'frontend', desc: 'frontendDesc', tags: ['Vue.js', 'ReactJS'] },
+    { title: 'database', desc: 'databaseDesc', tags: ['SQL', 'Query Optimization'] },
+    { title: 'devops', desc: 'devopsDesc', tags: ['Git', 'Docker', 'Docker Compose', 'CodeRabbit'] },
+    { title: 'quality', desc: 'qualityDesc', tags: ['Test Case', 'Unit Test', 'API Testing', 'JMeter'] },
+    { title: 'ai', desc: 'aiDesc', tags: ['Claude Code', 'Prompt Engineering', 'AI Code Review', 'Workflow Automation'] },
 ];
 
 export default function Skills({ t }) {
     return (
-        <section className="section-shell section-block" id="skills">
-            <SectionHeading index="03 / SKILLS" title={t('skillsTitle')} />
-            <div className="skills-grid">
+        <Section id="skills" title={t('skillsTitle')}>
+            <dl className="skill-list">
                 {SKILLS.map((skill) => (
-                    <article className="skill-card" key={skill.title}>
-                        <div className="skill-icon">{skill.icon}</div>
-                        <h3>{t(skill.title)}</h3>
-                        <p>{t(skill.desc)}</p>
-                        <div className="skill-tags">
-                            {skill.tags.map((tag) => (
-                                <span key={tag}>{tag}</span>
-                            ))}
-                        </div>
-                    </article>
+                    <div className="skill-row" key={skill.title}>
+                        <dt>{t(skill.title)}</dt>
+                        <dd>
+                            <p>{t(skill.desc)}</p>
+                            <ul className="tag-list">
+                                {skill.tags.map((tag) => (
+                                    <li key={tag}>{tag}</li>
+                                ))}
+                            </ul>
+                        </dd>
+                    </div>
                 ))}
-            </div>
-        </section>
+            </dl>
+        </Section>
     );
 }

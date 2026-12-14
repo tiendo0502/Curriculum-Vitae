@@ -6,39 +6,37 @@
 
 :root {
   --bg: #{$bg};
-  --panel: #{$panel};
-  --panel2: #{$panel-2};
+  --surface: #{$surface};
   --text: #{$text};
   --muted: #{$muted};
+  --subtle: #{$subtle};
   --line: #{$line};
-  --blue: #{$blue};
-  --cyan: #{$cyan};
+  --accent: #{$accent};
   --max: #{$max-width};
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-  overflow-x: hidden;
+  scroll-padding-top: 72px;
   overflow-x: clip;
-  overscroll-behavior-x: none;
 }
 
 body {
-  position: relative;
-  width: 100%;
-  max-width: 100vw;
-  overflow-x: clip;
-  overscroll-behavior-x: none;
-  touch-action: pan-y pinch-zoom;
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: $font-body;
-  line-height: 1.65;
+  font: 400 15px/1.65 $font-body;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -.01em;
 }

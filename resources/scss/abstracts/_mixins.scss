@@ -8,46 +8,12 @@
   }
 }
 
-// Small uppercase-ish label: 600-weight heading font with tracking
-@mixin label($size: 9px, $tracking: .12em, $color: null) {
-  font: 600 #{$size} $font-heading;
-  letter-spacing: $tracking;
-  @if $color {
-    color: $color;
-  }
-}
-
-// Muted link that brightens on hover
+// Muted link that turns to the accent colour on hover
 @mixin subtle-link {
-  font-size: 12px;
   color: var(--muted);
-  transition: .2s;
+  transition: color .15s;
 
   &:hover {
     color: var(--text);
   }
-}
-
-// Small pill used for tech-stack tags
-@mixin chip {
-  font: 600 9px $font-heading;
-  letter-spacing: .05em;
-  padding: 6px 9px;
-  border-radius: 5px;
-  background: rgba(139, 169, 255, .1);
-  color: #b9caff;
-}
-
-// Body copy inside cards / sections
-@mixin muted-copy($size: 13px) {
-  color: var(--muted);
-  font-size: $size;
-  line-height: 1.9;
-  margin-top: 0;
-}
-
-// Title of a card / timeline entry
-@mixin card-title($size: 17px) {
-  font: 700 #{$size} $font-heading;
-  margin: 0 0 5px;
 }

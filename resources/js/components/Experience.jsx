@@ -1,4 +1,4 @@
-import SectionHeading from './SectionHeading';
+import Section from './Section';
 
 const bullets = (prefix, count) => Array.from({ length: count }, (_, i) => `${prefix}${i + 1}`);
 
@@ -36,33 +36,30 @@ const jobs = [
 
 export default function Experience({ t }) {
     return (
-        <section className="section-shell section-block" id="experience">
-            <SectionHeading index="02 / EXPERIENCE" title={t('experienceTitle')} />
+        <Section id="experience" title={t('experienceTitle')}>
             <div className="timeline">
                 {jobs.map((job) => (
                     <article className="timeline-item" key={job.id}>
-                        <div className="timeline-date">{t(job.date)}</div>
-                        <div className="timeline-content">
-                            <div className="timeline-top">
-                                <div>
-                                    <h3>{t(job.title)}</h3>
-                                    {job.company && <p className="company">{t(job.company)}</p>}
-                                </div>
-                                {job.tag && <span className="tag">{t(job.tag)}</span>}
-                            </div>
-                            {job.description && <p>{t(job.description)}</p>}
-                            {job.bullets && (
-                                <ul>
-                                    {job.bullets.map((key) => (
-                                        <li key={key}>{t(key)}</li>
-                                    ))}
-                                </ul>
-                            )}
-                            {job.note && <p className="edit-note">{t(job.note)}</p>}
-                        </div>
+                        <header className="timeline-top">
+                            <h3>{t(job.title)}</h3>
+                            <span className="timeline-date">{t(job.date)}</span>
+                        </header>
+                        {job.company && (
+                            <p className="company">
+                                {t(job.company)}
+                                {job.tag && <span> · {t(job.tag)}</span>}
+                            </p>
+                        )}
+                        {job.bullets && (
+                            <ul>
+                                {job.bullets.map((key) => (
+                                    <li key={key}>{t(key)}</li>
+                                ))}
+                            </ul>
+                        )}
                     </article>
                 ))}
             </div>
-        </section>
+        </Section>
     );
 }
